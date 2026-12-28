@@ -1,0 +1,752 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Trolley POY API CP3",
+        "description": "Dokumentasi API untuk Trolley POY",
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://10.1.100.207:8091/",
+            "description": "Local server"
+        }
+    ],
+    "paths": {
+        "/api/dashboard/kpi": {
+            "get": {
+                "tags": [
+                    "Dashboard"
+                ],
+                "summary": "Dashboard KPI",
+                "description": "Menampilkan KPI Dashboard",
+                "operationId": "dashboardKpi",
+                "parameters": [
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "description": "Tanggal (YYYY-MM-DD)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2026-07-03"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "actual": {
+                                            "type": "integer",
+                                            "example": 2500
+                                        },
+                                        "trolley": {
+                                            "type": "integer",
+                                            "example": 120
+                                        },
+                                        "reject": {
+                                            "type": "integer",
+                                            "example": 5
+                                        },
+                                        "trolley_target": {
+                                            "type": "integer",
+                                            "example": 500
+                                        },
+                                        "trolley_percent": {
+                                            "type": "number",
+                                            "format": "float",
+                                            "example": 24
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/dashboard/shift": {
+            "get": {
+                "tags": [
+                    "Dashboard"
+                ],
+                "summary": "Dashboard Shift",
+                "description": "Menampilkan statistik scan per shift",
+                "operationId": "dashboardShift",
+                "parameters": [
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2026-07-03"
+                        }
+                    },
+                    {
+                        "name": "shift",
+                        "in": "query",
+                        "description": "Filter Shift A/B/C atau 1/2/3",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "example": "A"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "shift": {
+                                                "type": "string",
+                                                "example": "1"
+                                            },
+                                            "total_scan": {
+                                                "type": "integer",
+                                                "example": 320
+                                            },
+                                            "total_trolley": {
+                                                "type": "integer",
+                                                "example": 15
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/dashboard/trolley-progress": {
+            "get": {
+                "tags": [
+                    "Dashboard"
+                ],
+                "summary": "Progress Trolley",
+                "description": "Menampilkan progress setiap trolley",
+                "operationId": "dashboardTrolleyProgress",
+                "parameters": [
+                    {
+                        "name": "date",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date",
+                            "example": "2026-07-03"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "properties": {
+                                            "trolley_no": {
+                                                "type": "string",
+                                                "example": "3T261820111"
+                                            },
+                                            "merge_no": {
+                                                "type": "string",
+                                                "example": "43749"
+                                            },
+                                            "shift": {
+                                                "type": "string",
+                                                "example": "2"
+                                            },
+                                            "qty_max": {
+                                                "type": "integer",
+                                                "example": 24
+                                            },
+                                            "scanned": {
+                                                "type": "integer",
+                                                "example": 20
+                                            },
+                                            "remaining": {
+                                                "type": "integer",
+                                                "example": 4
+                                            },
+                                            "status": {
+                                                "type": "string",
+                                                "example": "PROCESS"
+                                            }
+                                        },
+                                        "type": "object"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/trolley-transactions/test-connection": {
+            "get": {
+                "tags": [
+                    "PoyTransaction"
+                ],
+                "summary": "Test connection to POY Transactions API",
+                "operationId": "17288aef42834dfcb0463fabc54c742b",
+                "responses": {
+                    "200": {
+                        "description": "Connection successful"
+                    },
+                    "500": {
+                        "description": "Connection failed"
+                    }
+                }
+            }
+        },
+        "/api/trolley-transactions/merge": {
+            "get": {
+                "tags": [
+                    "PoyTransaction"
+                ],
+                "summary": "Get list of MERGE codes",
+                "operationId": "fa2458556a52a3c2447489f8f089db09",
+                "parameters": [
+                    {
+                        "name": "box_no",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of merge codes"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/api/trolley-transactions": {
+            "get": {
+                "tags": [
+                    "PoyTransaction"
+                ],
+                "summary": "Get list of POY transactions with pagination",
+                "operationId": "0b51496cd8514073b1a191106837a2c9",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of transactions"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/api/trolley-transactions/count": {
+            "get": {
+                "tags": [
+                    "PoyTransaction"
+                ],
+                "summary": "Get total bobbin count in a trolley",
+                "operationId": "2409e9be37d0c74a2ab0d8d52a17be11",
+                "parameters": [
+                    {
+                        "name": "trolley_no",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Total bobbin in trolley"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/api/trolley-transactions/trolleys": {
+            "get": {
+                "tags": [
+                    "PoyTransaction"
+                ],
+                "summary": "Get tracking trolley data",
+                "description": "Menampilkan data trolley berdasarkan nomor trolley, termasuk informasi GRADE, MOCKNO, dan MERGE.",
+                "operationId": "1ccd55df44dddcfa9344f08810cb1b31",
+                "parameters": [
+                    {
+                        "name": "trolley_no",
+                        "in": "query",
+                        "description": "Nomor trolley yang ingin diperiksa",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "0T000000001"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Data trolley ditemukan"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/api/trolley-transaction-baru": {
+            "post": {
+                "tags": [
+                    "PoyTransaction"
+                ],
+                "summary": "Insert new Packing Data for POY",
+                "description": "Scan dan insert data trolley POY",
+                "operationId": "storeFastKeren",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "tracking_trolley_no",
+                                    "qty",
+                                    "grade",
+                                    "bobbin"
+                                ],
+                                "properties": {
+                                    "tracking_trolley_no": {
+                                        "type": "string",
+                                        "example": "0T000000001"
+                                    },
+                                    "qty": {
+                                        "type": "integer",
+                                        "example": 6
+                                    },
+                                    "grade": {
+                                        "type": "string",
+                                        "enum": [
+                                            "AL",
+                                            "AM",
+                                            "AE",
+                                            "A",
+                                            "WS",
+                                            "SS",
+                                            "CL",
+                                            "CB",
+                                            "JL"
+                                        ]
+                                    },
+                                    "bobbin": {
+                                        "type": "string",
+                                        "example": "436690142101535402"
+                                    },
+                                    "prob": {
+                                        "type": "string",
+                                        "example": "Broken Filament",
+                                        "nullable": true
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    },
+                    "422": {
+                        "description": "Validation Error"
+                    }
+                }
+            }
+        },
+        "/api/trolley-transaction": {
+            "post": {
+                "tags": [
+                    "PoyTransaction"
+                ],
+                "summary": "Insert new Packing Data for POY",
+                "description": "Scan dan insert data trolley POY",
+                "operationId": "storeFastTrolley",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "tracking_trolley_no",
+                                    "qty",
+                                    "grade",
+                                    "bobbin"
+                                ],
+                                "properties": {
+                                    "tracking_trolley_no": {
+                                        "type": "string",
+                                        "example": "0T000000001"
+                                    },
+                                    "qty": {
+                                        "type": "integer",
+                                        "example": 6
+                                    },
+                                    "grade": {
+                                        "type": "string",
+                                        "enum": [
+                                            "AL",
+                                            "AM",
+                                            "AE",
+                                            "A",
+                                            "WS",
+                                            "SS",
+                                            "CL",
+                                            "CB",
+                                            "JL"
+                                        ]
+                                    },
+                                    "bobbin": {
+                                        "type": "string",
+                                        "example": "436690142101535402"
+                                    },
+                                    "prob": {
+                                        "type": "string",
+                                        "example": "Broken Filament",
+                                        "nullable": true
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    },
+                    "422": {
+                        "description": "Validation Error"
+                    }
+                }
+            }
+        },
+        "/api/trolley-transactions-cp3/test-connection": {
+            "get": {
+                "tags": [
+                    "PoyTransactionBaru"
+                ],
+                "summary": "Test connection to POY Transactions API",
+                "operationId": "acd2f6c1eac23d6c1f89bee3b884784b",
+                "responses": {
+                    "200": {
+                        "description": "Connection successful"
+                    },
+                    "500": {
+                        "description": "Connection failed"
+                    }
+                }
+            }
+        },
+        "/api/trolley-transactions-cp3/merge": {
+            "get": {
+                "tags": [
+                    "PoyTransactionBaru"
+                ],
+                "summary": "Get list of MERGE codes",
+                "operationId": "2bfeb21be4dfd6aba01b1f3406fe0b60",
+                "parameters": [
+                    {
+                        "name": "box_no",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of merge codes"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/api/trolley-transactions-cp3": {
+            "get": {
+                "tags": [
+                    "PoyTransactionBaru"
+                ],
+                "summary": "Get list of POY transactions with pagination",
+                "operationId": "333db49612d25483f6c1ec1e05498a5b",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of transactions"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "PoyTransactionBaru"
+                ],
+                "summary": "Insert new Packing Data for POY",
+                "description": "Scan dan insert data trolley POY. Bobbin wajib 19 digit angka (MERGE 6 digit). Bobbin hasil downgrade (TROLLYNO & BOXNO kosong) di-UPDATE, bukan ditolak.",
+                "operationId": "storeFastttTrolley",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "required": [
+                                    "tracking_trolley_no",
+                                    "qty",
+                                    "grade",
+                                    "bobbin"
+                                ],
+                                "properties": {
+                                    "tracking_trolley_no": {
+                                        "type": "string",
+                                        "example": "0T000000001"
+                                    },
+                                    "qty": {
+                                        "type": "integer",
+                                        "example": 6
+                                    },
+                                    "grade": {
+                                        "type": "string",
+                                        "enum": [
+                                            "AL",
+                                            "AM",
+                                            "AE",
+                                            "A",
+                                            "WS",
+                                            "SS",
+                                            "CL",
+                                            "CB",
+                                            "JL"
+                                        ]
+                                    },
+                                    "bobbin": {
+                                        "description": "19 digit angka",
+                                        "type": "string",
+                                        "example": "4348400160507618403"
+                                    },
+                                    "prob": {
+                                        "type": "string",
+                                        "example": "Broken Filament",
+                                        "nullable": true
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    },
+                    "422": {
+                        "description": "Validation Error"
+                    }
+                }
+            }
+        },
+        "/api/trolley-transactions-cp3/count": {
+            "get": {
+                "tags": [
+                    "PoyTransactionBaru"
+                ],
+                "summary": "Get total bobbin count in a trolley",
+                "operationId": "f2821ff7b3d8a0bf51064d64ecbe70a1",
+                "parameters": [
+                    {
+                        "name": "trolley_no",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Total bobbin in trolley"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        },
+        "/api/trolley-transactions-cp3/session": {
+            "get": {
+                "tags": [
+                    "PoyTransactionBaru"
+                ],
+                "summary": "Cek marker sesi sebuah trolley",
+                "operationId": "5615a74496a4893d3c1a3521a1396879",
+                "parameters": [
+                    {
+                        "name": "trolley_no",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Status sesi trolley"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "PoyTransactionBaru"
+                ],
+                "summary": "Tandai sesi trolley sedang aktif",
+                "operationId": "061905d4769b70a94876227766ec44ef",
+                "responses": {
+                    "200": {
+                        "description": "Sesi ditandai"
+                    }
+                }
+            }
+        },
+        "/api/trolley-transactions-cp3/session/end": {
+            "post": {
+                "tags": [
+                    "PoyTransactionBaru"
+                ],
+                "summary": "Akhiri sesi trolley secara eksplisit (user menekan 'Ya, Akhiri')",
+                "operationId": "89e35b2a123b788a181312e22a7b164b",
+                "responses": {
+                    "200": {
+                        "description": "Sesi diakhiri"
+                    }
+                }
+            }
+        },
+        "/api/trolley-transactions-cp3/session/finish": {
+            "post": {
+                "tags": [
+                    "PoyTransactionBaru"
+                ],
+                "summary": "Bersihkan marker sesi trolley (trolley penuh / data sudah dibersihkan)",
+                "operationId": "53ed9461fec7ead8f15df1e3fa5f3242",
+                "responses": {
+                    "200": {
+                        "description": "Marker dibersihkan"
+                    }
+                }
+            }
+        },
+        "/api/trolley-transactions-cp3/trolleys": {
+            "get": {
+                "tags": [
+                    "PoyTransactionBaru"
+                ],
+                "summary": "Get tracking trolley data",
+                "operationId": "8d97e02603390ab3e62df2528c310797",
+                "parameters": [
+                    {
+                        "name": "trolley_no",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "0T000000001"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Data trolley ditemukan"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    },
+                    "500": {
+                        "description": "Server error"
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Dashboard",
+            "description": "Dashboard Monitoring"
+        },
+        {
+            "name": "PoyTransaction",
+            "description": "PoyTransaction"
+        },
+        {
+            "name": "PoyTransactionBaru",
+            "description": "PoyTransactionBaru"
+        }
+    ]
+}
